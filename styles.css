@@ -309,6 +309,10 @@ h2 {
   margin-top: 14px;
 }
 
+.mobile-inline-panel {
+  display: none;
+}
+
 .site-footer {
   display: flex;
   align-items: end;
@@ -433,6 +437,32 @@ h2 {
     position: static;
     width: auto;
     gap: 28px;
+  }
+
+  .menu-block li {
+    position: relative;
+  }
+
+  .mobile-inline-panel {
+    display: block;
+    padding: 12px 0 18px;
+  }
+
+  .mobile-inline-panel .panel-section {
+    border-top: 1px solid var(--line);
+  }
+
+  .mobile-inline-panel .panel-project-trigger {
+    font-size: clamp(1.2rem, 6vw, 2rem);
+    padding: 10px 0;
+  }
+
+  .mobile-inline-panel .panel-title {
+    font-size: clamp(1.5rem, 7vw, 2.4rem);
+  }
+
+  .mobile-inline-panel .panel-image-wrap {
+    width: min(100%, 220px);
   }
 
   .content-panel {

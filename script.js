@@ -81,30 +81,27 @@ const panelItems = {
   },
   contact: {
     title: "contact",
-    body: [
-      "Open for selected commissions and collaborations.",
-      "hello@pop-studio.kr",
-    ],
+    body: ["Open for selected commissions and collaborations.", "hello@pop-studio.kr"],
   },
   archive: {
     title: "archive",
-    body: [
-      "Collected references, exhibitions, and project fragments.",
-    ],
+    body: ["Collected references, exhibitions, and project fragments."],
   },
   journal: {
     title: "journal",
-    body: [
-      "Notes on process, material, and visual research.",
-    ],
+    body: ["Notes on process, material, and visual research."],
   },
   notes: {
     title: "notes",
-    body: [
-      "Loose observations, captions, and short-form records.",
-    ],
+    body: ["Loose observations, captions, and short-form records."],
   },
 };
+
+const mobileMediaQuery = window.matchMedia("(max-width: 900px)");
+let mobileInlinePanel = null;
+let mobileOpenPanelName = null;
+
+const isMobileView = () => mobileMediaQuery.matches;
 
 const setActiveTrigger = (panelName) => {
   panelTriggers.forEach((trigger) => {
@@ -112,29 +109,20 @@ const setActiveTrigger = (panelName) => {
   });
 };
 
-const renderHome = () => {
-  if (!contentBody) {
-    return;
-  }
-
-  contentBody.innerHTML = `
-    <div class="hero-media">
-      <img class="hero-image" src="./images/main.png" alt="Main visual" />
-    </div>
-  `;
+const clearActiveTrigger = () => {
   panelTriggers.forEach((trigger) => trigger.classList.remove("is-active"));
 };
 
-const renderProjectDetail = (projectKey) => {
+const getProjectDetailMarkup = (projectKey, includeBack = true) => {
   const project = projectItems[projectKey];
 
-  if (!contentBody || !project) {
-    return;
+  if (!project) {
+    return "";
   }
 
-  contentBody.innerHTML = `
+  return `
     <div class="panel-section">
-      <button class="panel-back" type="button">Back</button>
+      ${includeBack ? '<button class="panel-back" type="button">Back</button>' : ""}
       <div class="panel-body">
         <p class="panel-category">${project.category}</p>
         <h2 class="panel-title">${project.title}</h2>
@@ -145,21 +133,44 @@ const renderProjectDetail = (projectKey) => {
       </div>
     </div>
   `;
-
-  contentBody.querySelector(".panel-back")?.addEventListener("click", renderProjects);
 };
 
-const renderProjects = () => {
-  if (!contentBody || !projectsTemplate) {
-    return;
+const getInfoPanelMarkup = (panelName) => {
+  const panel = panelItems[panelName];
+
+  if (!panel) {
+    return "";
   }
 
-  contentBody.innerHTML = "";
-  contentBody.append(projectsTemplate.content.cloneNode(true));
+  const imageMarkup = panel.image
+    ? `
+      <div class="panel-image-wrap">
+        <img class="panel-image" src="${panel.image}" alt="${panel.title} preview" />
+      </div>
+    `
+    : "";
 
-  const hideHoverPreview = () => {
-    hoverPreview?.classList.remove("is-visible");
-  };
+  const bodyMarkup = panel.body.map((paragraph) => `<p>${paragraph}</p>`).join("");
+
+  return `
+    <div class="panel-section">
+      <div class="panel-body">
+        <p class="panel-category">${panel.title}</p>
+        ${imageMarkup}
+        <div class="panel-copy">${bodyMarkup}</div>
+      </div>
+    </div>
+  `;
+};
+
+const hideHoverPreview = () => {
+  hoverPreview?.classList.remove("is-visible");
+};
+
+const bindDesktopProjectList = () => {
+  if (!contentBody) {
+    return;
+  }
 
   const moveHoverPreview = (event) => {
     if (!hoverPreview) {
@@ -187,51 +198,151 @@ const renderProjects = () => {
     button.addEventListener("mouseleave", hideHoverPreview);
     button.addEventListener("click", () => {
       hideHoverPreview();
-      renderProjectDetail(button.dataset.project);
+      renderProjectDetailDesktop(button.dataset.project);
     });
   });
 };
 
-const renderInfoPanel = (panelName) => {
-  const panel = panelItems[panelName];
-
-  if (!contentBody || !panel) {
+const renderHome = () => {
+  if (!contentBody) {
     return;
   }
 
-  const imageMarkup = panel.image
-    ? `
-      <div class="panel-image-wrap">
-        <img class="panel-image" src="${panel.image}" alt="${panel.title} preview" />
-      </div>
-    `
-    : "";
-
-  const bodyMarkup = panel.body.map((paragraph) => `<p>${paragraph}</p>`).join("");
-
   contentBody.innerHTML = `
-    <div class="panel-section">
-      <div class="panel-body">
-        <p class="panel-category">${panel.title}</p>
-        ${imageMarkup}
-        <div class="panel-copy">${bodyMarkup}</div>
-      </div>
+    <div class="hero-media">
+      <img class="hero-image" src="./images/main.png" alt="Main visual" />
     </div>
   `;
+  clearActiveTrigger();
+};
+
+const renderProjectDetailDesktop = (projectKey) => {
+  if (!contentBody) {
+    return;
+  }
+
+  contentBody.innerHTML = getProjectDetailMarkup(projectKey, true);
+  contentBody.querySelector(".panel-back")?.addEventListener("click", renderProjectsDesktop);
+};
+
+const renderProjectsDesktop = () => {
+  if (!contentBody || !projectsTemplate) {
+    return;
+  }
+
+  contentBody.innerHTML = "";
+  contentBody.append(projectsTemplate.content.cloneNode(true));
+  bindDesktopProjectList();
+};
+
+const renderInfoPanelDesktop = (panelName) => {
+  if (!contentBody) {
+    return;
+  }
+
+  contentBody.innerHTML = getInfoPanelMarkup(panelName);
+};
+
+const removeMobileInlinePanel = () => {
+  mobileInlinePanel?.remove();
+  mobileInlinePanel = null;
+  mobileOpenPanelName = null;
+};
+
+const createMobileInlinePanel = (trigger) => {
+  removeMobileInlinePanel();
+
+  const panel = document.createElement("div");
+  panel.className = "mobile-inline-panel";
+  trigger.parentElement?.insertAdjacentElement("afterend", panel);
+  mobileInlinePanel = panel;
+  return panel;
+};
+
+const renderProjectDetailMobile = (projectKey, panel) => {
+  if (!panel) {
+    return;
+  }
+
+  panel.innerHTML = getProjectDetailMarkup(projectKey, true);
+  panel.querySelector(".panel-back")?.addEventListener("click", () => {
+    renderProjectsMobile(panel);
+  });
+};
+
+const renderProjectsMobile = (panel) => {
+  if (!panel || !projectsTemplate) {
+    return;
+  }
+
+  panel.innerHTML = "";
+  panel.append(projectsTemplate.content.cloneNode(true));
+
+  panel.querySelectorAll(".panel-project-trigger").forEach((button) => {
+    button.addEventListener("click", () => {
+      renderProjectDetailMobile(button.dataset.project, panel);
+    });
+  });
+};
+
+const renderInfoPanelMobile = (panelName, panel) => {
+  if (!panel) {
+    return;
+  }
+
+  panel.innerHTML = getInfoPanelMarkup(panelName);
+};
+
+const handlePanelTrigger = (trigger) => {
+  const panelName = trigger.dataset.panel;
+
+  setActiveTrigger(panelName);
+
+  if (isMobileView()) {
+    if (mobileOpenPanelName === panelName) {
+      removeMobileInlinePanel();
+      clearActiveTrigger();
+      return;
+    }
+
+    const panel = createMobileInlinePanel(trigger);
+    mobileOpenPanelName = panelName;
+
+    if (panelName === "work") {
+      renderProjectsMobile(panel);
+      return;
+    }
+
+    renderInfoPanelMobile(panelName, panel);
+    return;
+  }
+
+  removeMobileInlinePanel();
+
+  if (panelName === "work") {
+    renderProjectsDesktop();
+    return;
+  }
+
+  renderInfoPanelDesktop(panelName);
 };
 
 panelTriggers.forEach((trigger) => {
   trigger.addEventListener("click", () => {
-    const panelName = trigger.dataset.panel;
-    setActiveTrigger(panelName);
-
-    if (panelName === "work") {
-      renderProjects();
-      return;
-    }
-
-    renderInfoPanel(panelName);
+    handlePanelTrigger(trigger);
   });
+});
+
+mobileMediaQuery.addEventListener("change", () => {
+  removeMobileInlinePanel();
+  hideHoverPreview();
+
+  if (isMobileView()) {
+    renderHome();
+    return;
+  }
+
+  renderHome();
 });
 
 renderHome();
