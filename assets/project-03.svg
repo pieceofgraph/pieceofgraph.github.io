@@ -1,0 +1,9 @@
+<svg width="900" height="1200" viewBox="0 0 900 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="1200" fill="#E6ECEB"/>
+  <rect x="92" y="82" width="716" height="1036" rx="34" fill="#F8FAF9"/>
+  <rect x="144" y="134" width="612" height="386" rx="24" fill="#BECFCA"/>
+  <rect x="144" y="558" width="294" height="442" rx="24" fill="#DDD6C9"/>
+  <rect x="462" y="558" width="294" height="442" rx="24" fill="#CFD8F5"/>
+  <text x="184" y="730" fill="#111111" font-family="Arial, sans-serif" font-size="54">Archive</text>
+  <text x="184" y="802" fill="#111111" font-family="Arial, sans-serif" font-size="26" opacity="0.68">mockup image</text>
+</svg>

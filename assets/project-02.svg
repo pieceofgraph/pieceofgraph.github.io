@@ -1,0 +1,9 @@
+<svg width="900" height="1200" viewBox="0 0 900 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="1200" fill="#E8E4F4"/>
+  <rect x="0" y="0" width="900" height="530" fill="#F5F3FB"/>
+  <rect x="420" y="330" width="420" height="790" rx="30" fill="#9FC5D5"/>
+  <path d="M510 468C564 392 670 366 732 436C793 505 783 642 694 730C605 818 489 857 433 792C377 727 423 584 510 468Z" fill="#F8D2D6"/>
+  <rect x="420" y="86" width="360" height="176" rx="8" fill="#FFFFFF" fill-opacity="0.84"/>
+  <text x="456" y="150" fill="#111111" font-family="Arial, sans-serif" font-size="44">Studio Material</text>
+  <text x="456" y="206" fill="#111111" font-family="Arial, sans-serif" font-size="28" opacity="0.66">soft editorial composition</text>
+</svg>

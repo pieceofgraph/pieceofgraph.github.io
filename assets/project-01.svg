@@ -1,0 +1,12 @@
+<svg width="900" height="1200" viewBox="0 0 900 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="1200" fill="#EEE7DB"/>
+  <rect x="72" y="78" width="756" height="1044" rx="36" fill="#F9F6EF"/>
+  <rect x="128" y="156" width="296" height="412" rx="148" fill="#FFFFFF"/>
+  <rect x="170" y="650" width="560" height="282" rx="26" fill="#C7D3FF"/>
+  <rect x="170" y="962" width="320" height="38" rx="19" fill="#1C1C1C" fill-opacity="0.12"/>
+  <circle cx="238" cy="458" r="22" fill="#F4D652"/>
+  <circle cx="286" cy="458" r="22" fill="#F0C843"/>
+  <circle cx="334" cy="458" r="22" fill="#E1B944"/>
+  <text x="170" y="735" fill="#111111" font-family="Arial, sans-serif" font-size="70">Project Preview</text>
+  <text x="170" y="820" fill="#111111" font-family="Arial, sans-serif" font-size="34" opacity="0.65">Dummy visual for portfolio hover</text>
+</svg>

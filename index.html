@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POP Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="home-page">
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="logo" href="./index.html" aria-label="홈으로 이동">
+          <img class="logo-image" src="./images/pop_logo.png" alt="POP logo" />
+        </a>
+
+        <nav class="header-nav" aria-label="상단 메뉴">
+          <a href="./year.html">Year</a>
+          <a href="./search.html">Search</a>
+        </nav>
+      </header>
+
+      <main class="main-layout">
+        <aside class="left-panel" aria-label="메뉴 패널">
+          <section class="menu-block">
+            <ul>
+              <li><button class="panel-trigger" type="button" data-panel="studio">Studio</button></li>
+              <li><button class="panel-trigger is-active" type="button" data-panel="work">Work</button></li>
+              <li><button class="panel-trigger" type="button" data-panel="contact">Contact</button></li>
+            </ul>
+          </section>
+
+          <section class="menu-block">
+            <ul>
+              <li><button class="panel-trigger" type="button" data-panel="archive">Archive</button></li>
+              <li><button class="panel-trigger" type="button" data-panel="journal">Journal</button></li>
+              <li><button class="panel-trigger" type="button" data-panel="notes">Notes</button></li>
+            </ul>
+          </section>
+        </aside>
+
+        <section class="content-panel content-intro" aria-label="콘텐츠 패널">
+          <div class="content-body" id="content-body">
+            <div class="hero-media">
+              <img class="hero-image" src="./images/main.png" alt="Main visual" />
+            </div>
+          </div>
+          <div class="panel-hover-preview" id="panel-hover-preview" aria-hidden="true">
+            <img class="panel-hover-image" id="panel-hover-image" src="./images/project_1.jpg" alt="" />
+          </div>
+        </section>
+      </main>
+
+      <template id="projects-template">
+        <div class="panel-section">
+          <p class="panel-category">Projects</p>
+          <ul class="panel-project-list">
+            <li>
+              <button class="panel-project-trigger" type="button" data-project="taeneung" data-preview="./images/project_1.jpg">
+                Taeneung Culture Center
+              </button>
+            </li>
+            <li>
+              <button class="panel-project-trigger" type="button" data-project="casawabi" data-preview="./images/project_2.jpg">
+                Casa Wabi Residency
+              </button>
+            </li>
+            <li>
+              <button class="panel-project-trigger" type="button" data-project="clark" data-preview="./images/project_3.jpg">
+                Clark Art Institute
+              </button>
+            </li>
+            <li>
+              <button class="panel-project-trigger" type="button" data-project="aurora" data-preview="./images/project_4.jpg">
+                Aurora Museum
+              </button>
+            </li>
+            <li>
+              <button class="panel-project-trigger" type="button" data-project="hansol" data-preview="./images/project_1.jpg">
+                Hansol Museum
+              </button>
+            </li>
+            <li>
+              <button class="panel-project-trigger" type="button" data-project="bonte" data-preview="./images/project_2.jpg">
+                Bonte Museum
+              </button>
+            </li>
+            <li>
+              <button class="panel-project-trigger" type="button" data-project="akita" data-preview="./images/project_3.jpg">
+                Akita Museum of Art
+              </button>
+            </li>
+            <li>
+              <button class="panel-project-trigger" type="button" data-project="asia" data-preview="./images/project_4.jpg">
+                Asia University Museum of Arts
+              </button>
+            </li>
+            <li>
+              <button class="panel-project-trigger" type="button" data-project="centro" data-preview="./images/project_1.jpg">
+                Centro Roberto Garza Sada
+              </button>
+            </li>
+          </ul>
+        </div>
+      </template>
+
+      <footer class="site-footer">
+        <div class="footer-left">
+          <p>© 2026 POP Portfolio</p>
+          <p>hello@pop-studio.kr</p>
+        </div>
+
+        <div class="footer-right">
+          <p>Seoul Office</p>
+          <p>Seoul, South Korea</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
